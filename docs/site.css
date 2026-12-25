@@ -47,7 +47,7 @@ em{font-style:normal;color:transparent;background:linear-gradient(110deg,#7cf9de
 .demo:not([data-kind=record]) :is(.arm,.grooves),.demo:not([data-kind=record],[data-kind=cd]) :is(.pin,.shine){display:none}
 [data-kind=cd] .pin{width:13%;background:#080c1a;border:2px solid #d7deff99;box-shadow:0 0 0 10px #fff4}
 [data-kind=cd] .shine{background:repeating-conic-gradient(from 50deg,#fff0,#ff91b673 14deg,#feee9a88 25deg,#a2ffdbbb 40deg,#8edfff99 54deg,#c99dff69 70deg,#fff0 100deg,#fff4 137deg,#fff0 180deg)}
-[data-kind=jacket] .object{border-radius:3%;transform:translateY(-6%)}
+[data-kind=jacket] .object{border-radius:3%;transform:translateY(2%)}
 :is([data-kind=cassette],[data-kind=reel],[data-kind=deck]) .object{width:85%;aspect-ratio:1200/760;transform:translateY(7%);background:none;border-radius:4%}
 .playing{position:absolute;right:0;bottom:3%;background:#101725d9;border:1px solid #ced7ff30;box-shadow:0 8px 32px #05071055;backdrop-filter:blur(18px);padding:11px 17px 11px 13px;gap:12px;border-radius:16px;line-height:1.5}
 .playing strong,.playing small{display:block;font-size:14px}
