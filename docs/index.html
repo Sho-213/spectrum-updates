@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090c17">
+<title>Spectrum Analyzer — 音楽が、景色になる。</title>
+<meta name="description" content="Windowsのデスクトップに、音に反応するスペクトラムとジャケットを。レコードやカセットなど6種類のプレーヤーを、ライブ壁紙や最小化モードで楽しめます。">
+<meta property="og:title" content="Spectrum Analyzer | 音楽が、景色になる。">
+<meta property="og:description" content="いつもの音楽を、Windowsのライブ壁紙に。6つのデザインをブラウザで体験。">
+<meta property="og:image" content="https://sho-213.github.io/spectrum-updates/share.jpg">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.9 1.4 3.5 1.1.1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.4-5.5-5.9 0-1.3.5-2.4 1.3-3.2-.2-.3-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.3 11.3 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.3 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.5-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></symbol>
+<symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></symbol>
+</defs></svg>
+<header><div class="wrap row">
+<a class="brand" href="./"><img alt="" src="mark.svg" width="36" height="36">Spectrum Analyzer</a>
+<nav><a href="#features">特長</a><a href="#start">使い方</a><a href="#faq">よくある質問</a></nav>
+<a class="git" href="https://github.com/Sho-213/spectrum-updates"><svg><use href="#github"/></svg>GitHub<svg><use href="#arrow"/></svg></a>
+</div></header>
+<main>
+<section class="intro">
+<div class="wrap">
+<div class="hero">
+<div class="copy">
+<div class="eyebrow"><span></span> AUDIO VISUALIZER <b>/</b> WINDOWS</div>
+<h1>音楽が、<br><em>景色になる。</em></h1>
+<p>いつもの曲に合わせて、デスクトップが動き出す。<br class="wide">音に反応するスペクトラムと、ジャケットの色を<br class="wide">まとったライブ壁紙を、あなたの Windows に。</p>
+<div class="actions"><a class="primary download" href="https://github.com/Sho-213/spectrum-updates/releases/latest"><svg><use href="#win"/></svg>Windows 版をダウンロード<svg><use href="#down"/></svg></a></div>
+<div class="meta">Windows 11 推奨 <i></i> 64 bit <i></i><a href="https://github.com/Sho-213/spectrum-updates/releases/latest" class="version">最新リリース</a></div>
+</div>
+<div class="demo" id="demo" data-kind="record" role="group" aria-label="無音のアニメーションプレビュー">
+<div class="stage">
+<canvas id="ring" width="1200" height="1200" aria-hidden="true"></canvas>
+<div class="object"><img id="art" src="dusk.webp" alt="夕暮れの湖を描いたレコード"><div class="grooves"></div><div class="shine"></div><div class="pin"></div></div>
+<img class="arm" src="arm.svg" alt="">
+</div>
+<div class="playing"><button class="pause" aria-label="アニメーションを停止"><svg viewBox="0 0 24 24"><path d="M8 6v12M16 6v12"/></svg></button><span><strong id="title">レコード</strong><small>プレビュー・音声なし</small></span></div>
+</div>
+</div>
+<div class="picker" role="group" aria-label="プレビューを切り替える">
+<button data-name="record" aria-pressed="true"><svg><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M6 12a6 6 0 0 1 6-6m6 6a6 6 0 0 1-6 6"/></svg>レコード</button>
+<button data-name="cassette" aria-pressed="false"><svg><rect x="1.5" y="5" width="21" height="14" rx="2"/><rect x="5" y="8" width="14" height="5" rx="2.5"/><path d="M6 19l1-3h10l1 3M8 10.5h.1m7.8 0h.1"/></svg>カセット</button>
+<button data-name="cd" aria-pressed="false"><svg><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2"/><path d="m14 8 2-3m-8 14 2-3"/></svg>CD</button>
+<button data-name="reel" aria-pressed="false"><svg><circle cx="6.5" cy="10" r="5"/><circle cx="17.5" cy="10" r="5"/><path d="M6 10h1m10 0h1M2 12l3 7h14l3-7"/></svg>オープンリール</button>
+<button data-name="deck" aria-pressed="false"><svg><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M4 8h8v5H4zm12 0h4m-4 4h4M4 16h1m3 0h1m9 0h1"/></svg>レトロコンポ</button>
+<button data-name="jacket" aria-pressed="false"><svg><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 17 5-5 4 4 3-3 6 6"/><circle cx="15" cy="8" r="1.5"/></svg>ジャケット</button>
+</div>
+</div></section>
+<section id="features" class="wrap block">
+<p class="eyebrow">FEATURES</p><h2>聴き方に合わせて、<br class="mobile">飾り方も自由に。</h2>
+<div class="cards">
+<article><div class="scene wallpaper"><img src="dusk.webp" alt=""><div class="disk"></div></div><h3>デスクトップ全体をライブ壁紙に</h3><p>再生中はジャケットの色や、ぼかした画像が背景に。停止から指定した時間が経つと、普段の壁紙に戻ります。ディスプレイごとの設定も可能です。</p></article>
+<article><div class="scene mini"><div class="lines"></div><img src="cassette.webp" alt=""></div><h3>作業中は、画面の隅に小さく</h3><p>最小化モードなら、アプリを開いたまま曲名やジャケットを確認できます。レコードの針をドラッグして、好きな位置に戻ることもできます。</p></article>
+<article><div class="scene spectrum"><div id="wave"></div></div><h3>左右の音を、曲ごとの色で</h3><p>左右の音を別々に解析し、ジャケットから抽出した色でバーを彩ります。通常モードでは画面の上下左右に、最大512本のバーを配置できます。</p></article>
+</div></section>
+<section class="wrap block" id="start">
+<p class="eyebrow">GET STARTED</p><h2>最初の一曲まで。</h2>
+<ol><li><h3>Windows 版をインストール</h3><p><a class="download" href="https://github.com/Sho-213/spectrum-updates/releases/latest">インストーラーをダウンロード</a>して実行し、スタートメニューから Spectrum Analyzer Rust を起動します。</p></li>
+<li><h3>設定を開いて音声を選ぶ</h3><p><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> で設定を開きます。「音声」で対象を選び、「PCの再生音を取り込む」を押します。</p></li>
+<li><h3>好みの表示に切り替える</h3><p>音楽を再生し、通常モード・最小化モード・ライブ壁紙のみから選びます。デザインは「曲情報」や「壁紙」「演出」で変更できます。</p></li></ol>
+</section>
+<section class="wrap block" id="faq">
+<p class="eyebrow">FAQ</p><h2>よくある質問</h2>
+<details><summary>どの音楽アプリで使えますか？</summary><p>「音楽アプリのみ」は Apple Music、Spotify、iTunes のデスクトップ版が対象です。YouTube なども含めたい場合は「ブラウザ・音楽アプリのみ」を選んでください。保護された音源や排他再生では音を取得できない場合があります。ジャケット表示や針でのシークには再生アプリ側の対応が必要です。</p></details>
+<details><summary>必要な環境を教えてください。</summary><p>Windows 11（x64）を推奨します。Microsoft Edge WebView2 Runtime と .NET Framework 4.8 が必要です。Rust や Node.js を別途インストールする必要はありません。</p></details>
+<details><summary>設定画面を開けないときは？</summary><p>通知領域のアイコンを右クリックして設定を開けます。ほかのアプリがショートカットを使っているときは Ctrl + Alt + Shift + S も試してください。</p></details>
+<details><summary>最新版に更新するには？</summary><p>beta_1.0.16 以降のインストール版では、設定の「管理」から「更新を確認」を押すと、新版があれば自動で更新して再起動します。旧版の方は、アプリを終了してから<a href="https://github.com/Sho-213/spectrum-updates/releases/latest">GitHub の最新リリース</a>にある Setup.exe を実行してください。</p></details>
+</section>
+</main>
+<footer><div class="wrap row"><a class="brand" href="./"><img src="mark.svg" alt="" width="28" height="28">Spectrum Analyzer</a><a href="https://github.com/Sho-213/spectrum-updates/releases">更新履歴 ↗</a></div></footer>
+</body></html>
+
